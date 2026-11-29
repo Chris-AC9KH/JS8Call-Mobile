@@ -1,7 +1,5 @@
 # JS8Call-Mobile
 
-*Coming soon to the Apple App Store for iPadOS and Mac*
-
 **User and Quick-Start Guide:**
 
 **JS8Call-Mobile** is a full-featured amateur radio weak-signal digital mode client for iPadOS (also runs on Mac), built on the **JS8Core** engine. It allows licensed amateur radio operators to decode, compose, relay, and store-and-forward JS8 messages over a local network **TCI (Transceiver Control Interface)** connection or via direct iPad audio coupling.
