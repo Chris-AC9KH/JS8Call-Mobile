@@ -1,10 +1,10 @@
-# JS8Call-Mobile (v1.3.0)
+# JS8Call-Mobile (v1.3.1)
 
 **User and Quick-Start Guide:**
 
 **JS8Call-Mobile** is a full-featured amateur radio weak-signal digital mode client for iPadOS (also runs on Mac), built on the **JS8Core** engine. It allows licensed amateur radio operators to decode, compose, relay, and store-and-forward JS8 messages over a local network **TCI (Transceiver Control Interface)** connection or via direct iPad audio coupling.
 
-* **Version:** 1.3.0
+* **Version:** 1.3.1
 * **Developer:** Chris Olson (AC9KH)
 * **License:** BSD 3-Clause (App) / MIT (JS8Core)
 * **Privacy Policy:** [View Privacy Policy](PRIVACY.html)
@@ -33,12 +33,12 @@
 | **OpenX6X00** *(RF.Guru)* | Embedded (Xiegu Linux) | Xiegu X6100, X6200 *(via built-in TCI v2.0 server on port 50001)* |
 * **Local iPad Audio Mode:** Decode and transmit JS8 signals using your iPad's built-in microphone/speaker.
 * **Using Non-TCI Transceivers:** Any radio with analog audio I/O (such as the Xiegu G90, older HF transceivers, or field QRP rigs) can still be used with JS8Call-Mobile in **Local iPad Audio Mode**. Simply connect a class-compliant USB sound card or USB-C audio interface (such as a Digirig or Sabrent USB audio adapter) to your iPad and enable **VOX** on your transceiver for PTT keying *(note: use Slow, Normal, or Fast modes with VOX, as VOX attack delay can clip leading symbols in JS8 40/60)*.
-* **Split Band/Call Activity and Directed Messages Panes:** Separates general band monitoring (**Band Activity** and deduplicated **Call Activity** tabs in the top pane) from directed messages, joined `@GROUP` traffic, `@ALLCALL` broadcasts, and your own transmissions (**Directed Messages** in the middle pane).
-* **Tap-to-Target QSOs & Command Helper:** Tap any incoming row in **Directed Messages**, **Band Activity**, or **Call Activity** to lock onto that station for a multi-turn QSO, or tap-and-hold (right-click with hardware trackpad/mouse) to open a categorized JS8 command helper menu.
-* **Multi-Frame Assembly & All 5 Speed Modes:** Automatically assembles multi-frame JS8 transmissions in place with UTC timestamps, audio offset (`Hz`), signal-to-noise ratio (`SNR`), callsign, time since heard (`Age`), submode (`S`, `N`, `F`, `40`, `60`), and frame status indicators (`[incomplete]`, `[checksum failed]`). Supports transmitting and receiving in **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8 40 (6s)**, and **JS8 60 (4s)**, with an optional toggle in Preferences for **JS8 60 (4s)** decoding to manage iPad battery usage.
+* **Three-Pane Operating Layout:** In Landscape, separates general **Band Activity** cards on the left from dedicated operating panes on the right—a compact **Heard Calls** table on top and conversation-style **Directed Messages** bubbles on the bottom. In Portrait, switches between **Band**, **Heard**, and **Directed** views via a 3-tab selector.
+* **Tap-to-Target QSOs & Command Helper:** Tap any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to lock onto that station for a multi-turn QSO, or tap-and-hold (right-click with hardware trackpad/mouse) to open a categorized JS8 command helper menu.
+* **Multi-Frame Assembly & All 5 Speed Modes:** Automatically assembles multi-frame JS8 transmissions in place with UTC timestamps, audio offset (`Hz`), signal-to-noise ratio (`SNR`), clock sync offset (`Delta` in milliseconds), callsign, time since heard (`Age`), submode (`S`, `N`, `F`, `40`, `60`), and frame status indicators (`[incomplete]`, `[checksum failed]`). Supports transmitting and receiving in **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8 40 (6s)**, and **JS8 60 (4s)**, with an optional toggle in Preferences for **JS8 60 (4s)** decoding to manage iPad battery usage.
 * **Store-and-Forward Inbox & Live Relays:** Full support for storing messages in a local inbox, multi-hop relay routing (`>`), automatic `RETRIEVE MSG` notifications, and full JS8 directed command auto-replies.
 * **Live Waterfall & Passband Monitor:** Real-time spectrum waterfall (`0–3000 Hz`) with adjustable **Zero** floor, **Range**, **Flatten baseline** toggle, and visual TX audio offset marker.
-* **Persistent Per-Band Logs:** Band Activity, Call Activity, and Directed Messages logs are saved independently for each band across app shutdowns and restarts until cleared using **Clear Band Log**, **Clear Call Log**, or **Clear Directed**. Each pane stores up to 400 records per band, with a numerical counter on the right side of each header.
+* **Persistent Per-Band Logs:** Band Activity, Heard Calls, and Directed Messages logs are saved independently for each band across app shutdowns and restarts until cleared using **Clear Band**, **Clear Heard**, or **Clear Directed**. Each pane stores up to 400 records per band, with a numerical counter on the right side of each header.
 * **Screen-Off Background Monitoring:** JS8Call-Mobile continues to run normally when you lock the iPad screen to conserve battery power during extended uptime. Automatically pauses speaker audio during incoming phone calls and resumes when the call ends.
 * **Group Callsigns (`@GROUP`):** Join one or more custom groups (such as `@EMCOMM`, `@ARES`, `@RACES`) to monitor group traffic in **Directed Messages**, store group `MSG` broadcasts in your Inbox, and answer directed group queries.
 * **Split Mode:** Software VFO and automated audio offset control (TCI only) that always modulates your audio in the `1500–2000 Hz` "sweet spot" for most SSB transceivers while keeping your actual RF transmit frequency on the band unchanged.
@@ -63,7 +63,7 @@ JS8Call-Mobile supports three operating modes:
   3. By default, live TCI receive audio plays through the iPad's speaker so you can monitor band audio directly. To silence the iPad speaker during long unattended or screen-off monitoring sessions while keeping the TCI connection active, enable **Mute iPad audio when TCI is connected** in **Preferences and Settings**.
   4. On the main **Controls**, tap **Connect TCI**. The status LED will turn green (**Connected**) and your active VFO frequency will appear at the top. You can now press the iPad's power button to turn off the display and save battery while JS8Call-Mobile continues decoding and handling traffic in the background.
 
-### Using TCIBridge (Companion App by Chris AC9KH)
+### Using TCIBridge (Companion app by Chris AC9KH)
 **[TCIBridge](https://github.com/Chris-AC9KH/TCIBridge)** is a free, open-source TCI Bridge developed by Chris AC9KH specifically for **JS8Call-Mobile**. It turns a Mac or Linux computer (such as a headless Raspberry Pi 4b/5 in your shack) into a **TCI 2.1** network server for over 240 Hamlib-supported transceivers using standard USB CAT and USB audio interfaces.
 
 1. **Install & Launch TCIBridge:**
@@ -117,22 +117,28 @@ Digital mode transmissions require a completely linear audio path from the iPad 
 
 ## Reading & Composing Messages
 
-### Split Activity Logs
-The main log view is divided into two synchronized panes sharing the same columns (`UTC`, `Hz`, `SNR`, `Callsign`, `Age`, `Mode`, `Message`):
+### Three-Pane Operating Workspace
+In Landscape orientation (`widths >= 950 pt`), the main log area is split into three purpose-built panes (in Portrait, use the **Band / Heard / Directed** segmented tabs at the top):
 
-* **Top Pane (`Band Activity` / `Call Activity` Tabs):**
-  * **Band Activity:** Displays all decoded incoming traffic on the band in chronological order.
-  * **Call Activity:** Displays a deduplicated list of each unique station heard on the current band, updated with their latest report and sorted by most recently heard at the bottom.
-  * **Age Column:** Shows elapsed time since the message was received (`0m`, `HH:MM`, or `24h+`), refreshed every 60 seconds.
-  * **Green-tinted rows** highlight messages addressed directly to your callsign, your joined `@GROUP` callsigns, or relayed through your station.
+* **Left Pane (`Band Activity`):** Displays all decoded incoming traffic on the band as clean chronological cards showing the sender callsign, UTC timestamp, and message text.
+  * **Green-tinted cards** with a `DIRECTED` badge highlight messages addressed directly to your callsign, your joined `@GROUP` callsigns, or relayed through your station.
   * **Orange text** indicates partial (`[incomplete]`) or corrupted (`[checksum failed]`) frames.
-* B**ottom Pane (`Directed Messages`):** Filters traffic down to QSO-relevant activity: incoming messages addressed to you, joined `@GROUP` traffic, `@ALLCALL` traffic, and your own outgoing transmissions.
-  * **Red text** indicates your own outgoing transmissions (`TX`).
+* **Top-Right Pane (`Heard Calls`):** Displays a deduplicated, single-line table of each unique station heard on the current band (`Call`, `SNR`, `Delta`, `Age`, `Mode`, `Offset`), updated with their latest report and sorted with the most recently heard station at the bottom.
+  * **Delta Column:** Shows the decoded clock sync timing offset in milliseconds (e.g., `+120ms`, `-85ms`), persisted per band across sessions.
+  * **Age Column:** Shows elapsed time since the station was last heard (`0m`, `HH:MM`, or `24h+`), refreshed every 60 seconds.
+* **Bottom-Right Pane (`Directed Messages`):** Displays QSO-relevant traffic—incoming messages addressed to you, joined `@GROUP` traffic, `@ALLCALL` broadcasts, and your own outgoing transmissions—as conversation bubbles iMessage style.
+  * **Grey bubbles (left-aligned):** Incoming messages showing sender callsign, SNR, and UTC timestamp.
+  * **Blue bubbles (right-aligned):** Your own outgoing transmissions (`TX`) with UTC timestamp.
   * **NOTE:** JS8Call-Mobile does not display an EOT or End Of Transmission indicator. Incoming messages appear as greyed-out text followed by three dots `…` until the message is complete, at which time the text switches to normal, indicating EOT.
 * **Follow / Clear Controls:**
-  * **Follow** keeps both logs scrolled to the newest message (dragging either log manually pauses Follow until toggled back on).
-  * **Clear Band Log** / **Clear Call Log** empties whichever tab (`Band Activity` or `Call Activity`) is currently active in the top pane.
-  * **Clear Directed** empties the **Directed Messages** pane (and clears `AGN?` repeat history).
+  * **Follow** keeps all three log panes scrolled to the newest entry (dragging any pane manually pauses Follow until toggled back on).
+  * **Clear Band**, **Clear Heard**, and **Clear Directed** empty each pane independently (clearing **Directed Messages** also clears `AGN?` repeat history).
+
+### Tap-to-Target & Command Helper
+1. **Lock a Target Station:** Tap any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you tap **`×`**, tap the entry again, or tap a different station.
+2. **Long-Press Command Helper:** Tap and hold (or right-click on Mac) any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending.
+3. **Multi-Line Composition:** Type your message in the bottom bar and tap **TX Send** (or press **Return** on a hardware keyboard). The entry box expands vertically up to 5 lines as you type longer messages, and your station callsign prefix (`YOURCALL: `) is prepended automatically.
+
 
 ### Tap-to-Target & Command Helper
 1. **Lock a Target Station:** Tap any incoming row in **Directed Messages**, **Band Activity**, or **Call Activity** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you tap **`×`**, tap the row again, or tap a different station.
@@ -166,7 +172,7 @@ Open **Preferences and Settings** to configure unattended or semi-automated stat
 
 ## Support and Links
 
-* **User Guide: this document (v1.3.0)**
+* **User Guide: this document (v1.3.1)**
 * **Support:** via the issues list at [JS8Call-Mobile](https://github.com/Chris-AC9KH/JS8Call-Mobile/issues)
 * [**Privacy Policy**](PRIVACY.html)
 
