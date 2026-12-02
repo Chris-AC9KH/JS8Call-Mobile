@@ -42,6 +42,7 @@
 * **Screen-Off Background Monitoring:** JS8Call-Mobile continues to run normally when you lock the iPad screen to conserve battery power during extended uptime. Automatically pauses speaker audio during incoming phone calls and resumes when the call ends.
 * **Group Callsigns (`@GROUP`):** Join one or more custom groups (such as `@EMCOMM`, `@ARES`, `@RACES`) to monitor group traffic in **Directed Messages**, store group `MSG` broadcasts in your Inbox, and answer directed group queries.
 * **Split Mode:** Software VFO and automated audio offset control (TCI only) that always modulates your audio in the `1500–2000 Hz` "sweet spot" for most SSB transceivers while keeping your actual RF transmit frequency on the band unchanged.
+* **Auto Clock-Sync:** Automatically syncs JS8 frame timing even off-grid where NTP might not be available to sync your iPad's internal clock.
 
 ---
 
@@ -92,6 +93,7 @@ JS8Call-Mobile supports three operating modes:
 * **SEND HEARTBEAT:** Broadcasts an `@HB HEARTBEAT [GRID]` frame on a clear frequency automatically chosen inside the `500–950 Hz` heartbeat sub-band. *(Consistent with desktop JS8Call, Heartbeat transmissions and automatic HB ACKs are disabled when operating in **JS8 40** or **JS8 60** mode.)*
 * **TX Mode Speed:** Selects your outbound transmit submode: **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8 40 (6s)**, or **JS8 60 (4s)**. Incoming frames are decoded across `S`, `N`, `F`, and `40` by default, plus `60` when **Enable JS8 60 (4s) Decoding** is turned on in Preferences. Selecting **JS8 60 (4s)** TX while JS8 60 decoding is off displays a reminder banner over the waterfall.
 * **Audio Offset (500–3000 Hz):** Sets your transmit audio tone frequency in 10 Hz steps, indicated by the vertical marker on the waterfall. Your offset remains locked where you set it for all directed transmissions and replies; only `@HB` broadcasts and `HEARTBEAT ACK` responses use the `500–950 Hz` heartbeat sub-band. *(When transmitting in JS8 60, keep Audio Offset at or below `2700 Hz` so the ~240 Hz wide signal fits inside a standard 3.0 kHz SSB TX filter.)*
+* **NTP Time Sync:** JS8Call-Mobile automatically syncs JS8 frame timing to compensate for network latency or internal clock drift. The adjusted delta time is shown in the header bar alongside your callsign. To reset to NTP at any time, press or click the delta time badge.
 * **Waterfall Controls:**
   * **Zero:** Adjusts the minimum signal floor (`dB`) to remove "white noise" from the waterfall.
   * **Range:** Adjusts the dynamic contrast range (`dB`) of incoming signals.
@@ -137,12 +139,6 @@ In Landscape orientation (`widths >= 950 pt`), the main log area is split into t
 ### Tap-to-Target & Command Helper
 1. **Lock a Target Station:** Tap any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you tap **`×`**, tap the entry again, or tap a different station.
 2. **Long-Press Command Helper:** Tap and hold (or right-click on Mac) any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending.
-3. **Multi-Line Composition:** Type your message in the bottom bar and tap **TX Send** (or press **Return** on a hardware keyboard). The entry box expands vertically up to 5 lines as you type longer messages, and your station callsign prefix (`YOURCALL: `) is prepended automatically.
-
-
-### Tap-to-Target & Command Helper
-1. **Lock a Target Station:** Tap any incoming row in **Directed Messages**, **Band Activity**, or **Call Activity** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you tap **`×`**, tap the row again, or tap a different station.
-2. **Long-Press Command Helper:** Tap and hold (or right-click on Mac) any incoming row in **Directed Messages**, **Band Activity**, or **Call Activity** to open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending.
 3. **Multi-Line Composition:** Type your message in the bottom bar and tap **TX Send** (or press **Return** on a hardware keyboard). The entry box expands vertically up to 5 lines as you type longer messages, and your station callsign prefix (`YOURCALL: `) is prepended automatically.
 
 ---
