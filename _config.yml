@@ -1,6 +1,6 @@
 theme: jekyll-theme-cayman
 title: JS8Call-Mobile
-description: Amateur radio weak-signal digital mode client for iPadOS and Mac
+description: Official native SwiftUI JS8Call app for iPad. Only available on the Apple App Store
 include:
   - LICENSE.md
 exclude:
